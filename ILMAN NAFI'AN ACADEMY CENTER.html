@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ILMAN NAFI'AN ACADEMY CENTER - Bahasa Indonesia Kelas 3 SD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-sky: #e0f7fa;
+            --bg-cream: #fffdf7;
+            --primary-blue: #0284c7;
+            --primary-yellow: #f59e0b;
+            --primary-green: #10b981;
+            --primary-pink: #ec4899;
+            --primary-purple: #8b5cf6;
+            --text-dark: #1e293b;
+            --text-muted: #475569;
+            --card-shadow: 0 10px 25px rgba(2, 132, 199, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(180deg, #bae6fd 0%, #f0fdf4 50%, #fef3c7 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Fredoka', cursive, sans-serif;
+        }
+
+        /* HEADER / DASHBOARD TOP BANNER */
+        header {
+            background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 45%, #10b981 100%);
+            color: #ffffff;
+            padding: 1.5rem 1rem 2rem;
+            text-align: center;
+            border-bottom-left-radius: 32px;
+            border-bottom-right-radius: 32px;
+            box-shadow: 0 8px 25px rgba(2, 132, 199, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(4px);
+            padding: 5px 16px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            border: 1.5px solid rgba(255,255,255,0.5);
+        }
+
+        .academy-title {
+            font-size: 2.1rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 0 3px 0 rgba(0, 0, 0, 0.18);
+            line-height: 1.2;
+        }
+
+        .academy-sub {
+            font-size: 1rem;
+            margin-top: 6px;
+            color: #e0f2fe;
+            font-weight: 700;
+        }
+
+        /* TOP NAVIGATION BAR */
+        .nav-wrapper {
+            max-width: 1050px;
+            margin: -22px auto 1.2rem;
+            padding: 0 1rem;
+            z-index: 20;
+            width: 100%;
+        }
+
+        .nav-bar {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 8px;
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            border: 2px solid #e2e8f0;
+        }
+
+        .nav-btn {
+            border: none;
+            background: #f1f5f9;
+            color: var(--text-muted);
+            padding: 10px 18px;
+            border-radius: 16px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            background: #e0f2fe;
+            color: var(--primary-blue);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+            transform: scale(1.03);
+        }
+
+        /* MAIN CONTAINER */
+        main {
+            max-width: 1050px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 1rem 3rem;
+            flex: 1;
+        }
+
+        .page-section {
+            display: none;
+            animation: popIn 0.35s ease;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.98) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* STUDENT PROFILE & STARS WIDGET */
+        .student-bar {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            box-shadow: var(--card-shadow);
+            border: 3px solid #bae6fd;
+        }
+
+        .student-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .avatar-circle {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fef08a, #fde047);
+            border: 3px solid #f59e0b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .avatar-circle:hover {
+            transform: rotate(10deg) scale(1.08);
+        }
+
+        .name-input {
+            border: 2px dashed #93c5fd;
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 6px 12px;
+            font-weight: 800;
+            font-size: 1rem;
+            color: var(--primary-blue);
+            width: 190px;
+        }
+
+        .star-pill {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border: 2px solid #f59e0b;
+            padding: 10px 18px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            color: #b45309;
+            font-size: 1.05rem;
+        }
+
+        /* DASHBOARD CHAPTER CARDS */
+        .chapters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .bab-card {
+            background: #ffffff;
+            border-radius: 26px;
+            padding: 1.5rem;
+            box-shadow: var(--card-shadow);
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .bab-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .bab-1 { border-color: #38bdf8; }
+        .bab-2 { border-color: #34d399; }
+        .bab-3 { border-color: #fbbf24; }
+        .bab-4 { border-color: #f472b6; }
+
+        .bab-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .bab-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 8px;
+            width: fit-content;
+        }
+
+        .bab-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .bab-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 1.2rem;
+        }
+
+        .card-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .btn-kid {
+            border: none;
+            border-radius: 14px;
+            padding: 10px 14px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: transform 0.15s, filter 0.2s;
+            color: #fff;
+        }
+
+        .btn-kid:hover {
+            filter: brightness(1.06);
+            transform: scale(1.02);
+        }
+
+        .btn-kid:active {
+            transform: scale(0.98);
+        }
+
+        /* RANGKUMAN MATERI VIEW */
+        .summary-box {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 1.8rem;
+            box-shadow: var(--card-shadow);
+            border: 3px solid #bae6fd;
+        }
+
+        .bab-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .tab-pill {
+            padding: 10px 18px;
+            border-radius: 16px;
+            border: 2px solid #cbd5e1;
+            background: #f8fafc;
+            font-weight: 800;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: all 0.2s;
+        }
+
+        .tab-pill.active {
+            background: var(--primary-blue);
+            color: #fff;
+            border-color: var(--primary-blue);
+        }
+
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1.2rem;
+        }
+
+        .topic-card {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 1.3rem;
+            border-left: 6px solid var(--primary-blue);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+
+        .topic-card h4 {
+            font-size: 1.12rem;
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .topic-card ul {
+            padding-left: 1.2rem;
+            font-size: 0.93rem;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        .example-bubble {
+            background: #fef9c3;
+            border: 2px dashed #eab308;
+            border-radius: 14px;
+            padding: 10px 14px;
+            margin-top: 10px;
+            font-size: 0.88rem;
+            color: #854d0e;
+            font-weight: 700;
+        }
+
+        /* LATIHAN SOAL TERPISAH */
+        .quiz-header-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 1.4rem;
+            margin-bottom: 1.2rem;
+            box-shadow: var(--card-shadow);
+            border: 3px solid #fde68a;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .question-card {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 1.4rem;
+            margin-bottom: 1.1rem;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+            border: 2px solid #e2e8f0;
+        }
+
+        .q-number {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        .q-text {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .mc-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+        }
+
+        .mc-btn {
+            text-align: left;
+            padding: 11px 15px;
+            border-radius: 14px;
+            border: 2px solid #cbd5e1;
+            background: #f8fafc;
+            font-weight: 700;
+            font-size: 0.94rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text-dark);
+        }
+
+        .mc-btn:hover:not(:disabled) {
+            border-color: var(--primary-blue);
+            background: #f0f9ff;
+        }
+
+        .mc-btn.correct {
+            background: #dcfce7 !important;
+            border-color: #16a34a !important;
+            color: #15803d !important;
+        }
+
+        .mc-btn.wrong {
+            background: #fee2e2 !important;
+            border-color: #dc2626 !important;
+            color: #b91c1c !important;
+        }
+
+        .feedback-banner {
+            margin-top: 10px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            display: none;
+        }
+
+        .essay-area {
+            width: 100%;
+            border: 2px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 10px 14px;
+            font-size: 0.95rem;
+            min-height: 75px;
+            margin-bottom: 8px;
+            resize: vertical;
+        }
+
+        .essay-key {
+            display: none;
+            background: #ecfdf5;
+            border: 2px solid #10b981;
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-top: 8px;
+            font-size: 0.9rem;
+            color: #065f46;
+            font-weight: 700;
+        }
+
+        .score-float-box {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff;
+            padding: 1.5rem;
+            border-radius: 24px;
+            text-align: center;
+            margin-top: 1.5rem;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.2rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-badge">🌟 PORTAL BELAJAR INTERAKTIF KELAS 3 SD 🌟</div>
+        <h1 class="academy-title">ILMAN NAFI'AN ACADEMY CENTER</h1>
+        <p class="academy-sub">Belajar Bahasa Indonesia Jadi Seru, Ceria, dan Penuh Bintang!</p>
+    </header>
+
+    <div class="nav-wrapper">
+        <nav class="nav-bar">
+            <button class="nav-btn active" id="nav-dashboard" onclick="goPage('dashboard')">🏠 Dashboard Utama</button>
+            <button class="nav-btn" id="nav-rangkuman" onclick="goPage('rangkuman')">📖 Rangkuman Materi</button>
+            <button class="nav-btn" id="nav-latihan" onclick="goPage('latihan')">✏️ Latihan Soal (20 PG + 5 Uraian)</button>
+        </nav>
+    </div>
+
+    <main>
+        <!-- HALAMAN 1: DASHBOARD -->
+        <section id="page-dashboard" class="page-section active">
+            <div class="student-bar">
+                <div class="student-info">
+                    <div class="avatar-circle" id="avatar-btn" title="Klik untuk ganti karakter!" onclick="cycleAvatar()">🧒</div>
+                    <div>
+                        <div style="font-size: 0.82rem; font-weight: 800; color: #64748b;">NAMA PESERTA DIDIK (Klik avatar untuk ganti):</div>
+                        <input type="text" id="student-name" class="name-input" value="Sahabat Ilman" oninput="saveStudentName(this.value)">
+                    </div>
+                </div>
+                <div class="star-pill">
+                    <span>⭐ Bintang Prestasi:</span>
+                    <span id="star-count" style="font-size: 1.3rem;">0</span>
+                </div>
+            </div>
+
+            <div class="chapters-grid">
+                <!-- BAB 1 -->
+                <div class="bab-card bab-1">
+                    <div>
+                        <span class="bab-tag" style="background: #0284c7;">BAB 1</span>
+                        <div class="bab-icon">🪁</div>
+                        <h3>Ayo, Main!</h3>
+                        <p>Mengenal permainan tradisional seru, aturan penggunaan huruf kapital, tanda baca (titik, tanya, seru), dan kalimat tunggal.</p>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-kid" style="background: #0284c7;" onclick="openSummary(1)">📖 Baca Rangkuman</button>
+                        <button class="btn-kid" style="background: #0ea5e9;" onclick="openQuiz(1)">🎯 Mulai Latihan Soal</button>
+                    </div>
+                </div>
+
+                <!-- BAB 2 -->
+                <div class="bab-card bab-2">
+                    <div>
+                        <span class="bab-tag" style="background: #059669;">BAB 2</span>
+                        <div class="bab-icon">🤝</div>
+                        <h3>Kawan Seiring</h3>
+                        <p>Belajar indahnya kerja sama, membaca puisi anak, alur cerita (awal-tengah-akhir), membedakan fakta & fiksi, serta kalimat SPOK.</p>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-kid" style="background: #059669;" onclick="openSummary(2)">📖 Baca Rangkuman</button>
+                        <button class="btn-kid" style="background: #10b981;" onclick="openQuiz(2)">🎯 Mulai Latihan Soal</button>
+                    </div>
+                </div>
+
+                <!-- BAB 3 -->
+                <div class="bab-card bab-3">
+                    <div>
+                        <span class="bab-tag" style="background: #d97706;">BAB 3</span>
+                        <div class="bab-icon">🔥</div>
+                        <h3>Pengobar Semangat</h3>
+                        <p>Menemukan ide pokok dan ide pendukung bacaan, mengenal majas hiperbola yang seru, serta tanda petik dalam percakapan.</p>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-kid" style="background: #d97706;" onclick="openSummary(3)">📖 Baca Rangkuman</button>
+                        <button class="btn-kid" style="background: #f59e0b;" onclick="openQuiz(3)">🎯 Mulai Latihan Soal</button>
+                    </div>
+                </div>
+
+                <!-- BAB 4 -->
+                <div class="bab-card bab-4">
+                    <div>
+                        <span class="bab-tag" style="background: #db2777;">BAB 4</span>
+                        <div class="bab-icon">👩‍⚕️</div>
+                        <h3>Senyum di Sekitarku</h3>
+                        <p>Mengenal beragam profesi di lingkungan sekitar, perbedaan kalimat aktif & pasif, informasi pada poster, dan wawancara sederhana.</p>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-kid" style="background: #db2777;" onclick="openSummary(4)">📖 Baca Rangkuman</button>
+                        <button class="btn-kid" style="background: #ec4899;" onclick="openQuiz(4)">🎯 Mulai Latihan Soal</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 2: RANGKUMAN MATERI INTERAKTIF -->
+        <section id="page-rangkuman" class="page-section">
+            <div class="summary-box">
+                <div class="bab-tabs">
+                    <button class="tab-pill active" id="sum-tab-1" onclick="openSummary(1)">🪁 Bab 1: Ayo, Main!</button>
+                    <button class="tab-pill" id="sum-tab-2" onclick="openSummary(2)">🤝 Bab 2: Kawan Seiring</button>
+                    <button class="tab-pill" id="sum-tab-3" onclick="openSummary(3)">🔥 Bab 3: Pengobar Semangat</button>
+                    <button class="tab-pill" id="sum-tab-4" onclick="openSummary(4)">👩‍⚕️ Bab 4: Senyum di Sekitarku</button>
+                </div>
+
+                <div id="summary-content"></div>
+
+                <div style="margin-top: 1.8rem; text-align: center;">
+                    <button class="btn-kid" style="background: #f59e0b; padding: 12px 24px; font-size: 1rem; margin: 0 auto;" id="btn-to-quiz-from-sum">✏️ Uji Pemahamanmu di Latihan Soal Bab Ini!</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 3: LATIHAN SOAL (TERPISAH) -->
+        <section id="page-latihan" class="page-section">
+            <div class="quiz-header-card">
+                <div>
+                    <h2 id="quiz-bab-title" style="color: var(--primary-blue); font-size: 1.4rem;">Latihan Soal Bab 1</h2>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); font-weight: 700;">Kerjakan 20 Soal Pilihan Ganda dan 5 Soal Uraian dengan teliti!</p>
+                </div>
+                <div class="bab-tabs" style="margin-bottom: 0;">
+                    <button class="tab-pill active" id="qz-tab-1" onclick="openQuiz(1)">Bab 1</button>
+                    <button class="tab-pill" id="qz-tab-2" onclick="openQuiz(2)">Bab 2</button>
+                    <button class="tab-pill" id="qz-tab-3" onclick="openQuiz(3)">Bab 3</button>
+                    <button class="tab-pill" id="qz-tab-4" onclick="openQuiz(4)">Bab 4</button>
+                </div>
+            </div>
+
+            <h3 style="margin: 1rem 0; color: #0369a1;">🅰️ Bagian A: 20 Soal Pilihan Ganda</h3>
+            <div id="mc-questions-list"></div>
+
+            <div class="score-float-box">
+                <h3 style="font-size: 1.4rem;">🎉 Skor Pilihan Ganda Kamu: <span id="current-mc-score">0</span> / 100</h3>
+                <p style="font-size: 0.92rem; margin-top: 4px;">Setiap jawaban benar mendapatkan +5 poin dan +1 Bintang Prestasi!</p>
+                <button class="btn-kid" style="background: #ffffff; color: #059669; margin: 12px auto 0; padding: 8px 18px;" onclick="resetCurrentQuiz()">🔄 Ulangi Latihan Bab Ini</button>
+            </div>
+
+            <h3 style="margin: 2rem 0 1rem; color: #b45309;">🅱️ Bagian B: 5 Soal Uraian (Ayo Menulis!)</h3>
+            <div id="essay-questions-list"></div>
+        </section>
+    </main>
+
+    <footer>
+        ILMAN NAFI'AN ACADEMY CENTER &bull; Media Belajar Interaktif Bahasa Indonesia Kelas 3 SD
+    </footer>
+
+    <script>
+        /* DATA RANGKUMAN LENGKAP BAB 1 - BAB 4 BAHASA INDONESIA KELAS 3 SD */
+        const summaryData = {
+            1: {
+                title: "Bab 1: Ayo, Main!",
+                subtitle: "Bermain bersama teman sambil belajar tata cara menulis kalimat yang baik dan benar.",
+                color: "#0284c7",
+                topics: [
+                    {
+                        icon: "🪁",
+                        title: "1. Permainan Tradisional & Kosakata",
+                        points: [
+                            "Indonesia kaya permainan tradisional seperti egrang, congklak, lompat tali, petak umpet, dan gobak sodor.",
+                            "Bermain bersama melatih kejujuran, sportivitas, ketangkasan, dan kerukunan.",
+                            "Kosakata baru dicari artinya melalui Kamus Besar Bahasa Indonesia (KBBI)."
+                        ],
+                        example: "Contoh: Egrang adalah tongkat bambu berpijakan kaki yang digunakan untuk berjalan tinggi."
+                    },
+                    {
+                        icon: "🔠",
+                        title: "2. Penggunaan Huruf Kapital",
+                        points: [
+                            "Dipakai pada huruf pertama awal kalimat.",
+                            "Dipakai pada huruf pertama nama orang (contoh: Lani, Edo, Siti).",
+                            "Dipakai pada huruf pertama nama hari, bulan, dan nama tempat/kota."
+                        ],
+                        example: "Benar: Pada hari Minggu, Bima bermain layang-layang di lapangan Surabaya."
+                    },
+                    {
+                        icon: "❗",
+                        title: "3. Tanda Baca (Titik, Tanya, Seru)",
+                        points: [
+                            "Tanda Titik ( . ) dipakai di akhir kalimat berita atau pernyataan.",
+                            "Tanda Tanya ( ? ) dipakai di akhir kalimat yang menanyakan sesuatu.",
+                            "Tanda Seru ( ! ) dipakai di akhir kalimat perintah, ajakan, atau seruan kagum."
+                        ],
+                        example: "Contoh: Ayo, kita bermain lompat tali! | Di mana kamu menyimpan kelerengmu?"
+                    },
+                    {
+                        icon: "📝",
+                        title: "4. Kalimat Tunggal (S-P-O)",
+                        points: [
+                            "Kalimat tunggal adalah kalimat yang hanya memiliki satu pola inti.",
+                            "Terdiri atas Subjek (pelaku), Predikat (kegiatan), dan Objek (sasaran).",
+                            "Dapat ditambah Keterangan (tempat atau waktu)."
+                        ],
+                        example: "Rani (S) melempar (P) bola bekel (O) di teras (K)."
+                    }
+                ]
+            },
+            2: {
+                title: "Bab 2: Kawan Seiring",
+                subtitle: "Indahnya persahabatan, bekerja sama, dan bercerita dengan runtut.",
+                color: "#059669",
+                topics: [
+                    {
+                        icon: "📜",
+                        title: "1. Membaca & Memahami Puisi Anak",
+                        points: [
+                            "Puisi ditulis dalam bentuk bait-bait dan baris (larik).",
+                            "Membaca puisi memerlukan lafal yang jelas, intonasi yang tepat, dan ekspresi wajah sesuai isi puisi.",
+                            "Puisi tentang sahabat mengajarkan kita untuk saling menyayangi dan membantu."
+                        ],
+                        example: "Contoh ekspresi: Tersenyum ceria saat membaca bait tentang kegembiraan bersama teman."
+                    },
+                    {
+                        icon: "📖",
+                        title: "2. Bagian Cerita (Awal, Tengah, Akhir)",
+                        points: [
+                            "Bagian Awal: Mengenalkan tokoh cerita, tempat, dan waktu kejadian.",
+                            "Bagian Tengah: Munculnya masalah atau kejadian seru yang dialami tokoh.",
+                            "Bagian Akhir: Penyelesaian masalah dan pesan moral cerita."
+                        ],
+                        example: "Tips: Urutkan gambar berseri dengan memperhatikan perubahan peristiwa dari awal hingga selesai."
+                    },
+                    {
+                        icon: "🔍",
+                        title: "3. Membedakan Fakta dan Fiksi",
+                        points: [
+                            "Fakta adalah hal atau peristiwa yang benar-benar terjadi dan nyata.",
+                            "Fiksi adalah cerita rekaan atau khayalan penulis (misalnya fabel hewan berbicara).",
+                            "Ciri fakta dapat dibuktikan kebenarannya."
+                        ],
+                        example: "Fakta: Matahari terbit di sebelah timur. | Fiksi: Kancil mengajak kura-kura lomba lari."
+                    },
+                    {
+                        icon: "🧩",
+                        title: "4. Kalimat Berstruktur S-P-O-K",
+                        points: [
+                            "Subjek (S): Orang/hewan/benda yang melakukan pekerjaan.",
+                            "Predikat (P): Kata kerja atau aktivitas yang dilakukan.",
+                            "Objek (O): Benda/hal yang dikenai pekerjaan.",
+                            "Keterangan (K): Menjelaskan waktu, tempat, atau cara."
+                        ],
+                        example: "Siswa kelas tiga (S) menghias (P) kelas (O) dengan penuh semangat (K. cara)."
+                    }
+                ]
+            },
+            3: {
+                title: "Bab 3: Pengobar Semangat",
+                subtitle: "Pantang menyerah meraih cita-cita dan terampil menemukan gagasan bacaan.",
+                color: "#d97706",
+                topics: [
+                    {
+                        icon: "💡",
+                        title: "1. Ide Pokok dan Ide Pendukung",
+                        points: [
+                            "Ide pokok adalah gagasan utama yang menjadi inti pembahasan dalam satu paragraf.",
+                            "Ide pokok biasanya terdapat di dalam kalimat utama (awal atau akhir paragraf).",
+                            "Ide pendukung adalah kalimat-kalimat penjelas yang merinci ide pokok."
+                        ],
+                        example: "Tips: Cari kalimat yang sifatnya paling umum dalam paragraf untuk menemukan ide pokok."
+                    },
+                    {
+                        icon: "🚀",
+                        title: "2. Mengenal Majas Hiperbola",
+                        points: [
+                            "Majas hiperbola adalah gaya bahasa yang melebih-lebihkan sesuatu agar terdengar lebih berkesan.",
+                            "Sering digunakan dalam cerita atau puisi untuk menggambarkan semangat yang membara."
+                        ],
+                        example: "Contoh: Semangatnya membara membakar angkasa! | Suaranya menggelegar membelah bumi."
+                    },
+                    {
+                        icon: "💬",
+                        title: "3. Tanda Petik (\"...\") dalam Percakapan",
+                        points: [
+                            "Tanda petik dua (\"...\") digunakan untuk mengapit kalimat langsung dalam percakapan.",
+                            "Huruf pertama di dalam tanda petik harus ditulis menggunakan huruf kapital.",
+                            "Tanda baca akhir (titik, tanya, seru) diletakkan sebelum tanda petik penutup."
+                        ],
+                        example: "Benar: Ibu berkata, \"Jangan lupa belajar sebelum tidur, Nak!\""
+                    },
+                    {
+                        icon: "🏆",
+                        title: "4. Ungkapan Semangat & Pantang Menyerah",
+                        points: [
+                            "Kegagalan bukan akhir segalanya, melainkan kesempatan belajar lebih giat.",
+                            "Ungkapan memberi semangat kepada teman: 'Kamu pasti bisa!', 'Ayo coba lagi!'.",
+                            "Menghargai usaha teman yang sedang berlatih."
+                        ],
+                        example: "Contoh: Walaupun sempat terjatuh saat berlatih sepeda, Ardi tetap bangkit dengan tersenyum."
+                    }
+                ]
+            },
+            4: {
+                title: "Bab 4: Senyum di Sekitarku",
+                subtitle: "Menghargai berbagai profesi di sekitar kita dan mengenal kalimat aktif-pasif.",
+                color: "#db2777",
+                topics: [
+                    {
+                        icon: "👩‍⚕️",
+                        title: "1. Beragam Profesi & Jasanya",
+                        points: [
+                            "Setiap pekerjaan memiliki peran mulia: Guru mendidik siswa, Dokter merawat orang sakit, Petani menanam padi.",
+                            "Nelayan menangkap ikan di laut, Masinis mengemudikan kereta api, Pilot menerbangkan pesawat.",
+                            "Kita harus menghormati semua profesi dengan ramah dan santun."
+                        ],
+                        example: "Contoh: Petugas pemadam kebakaran sigap memadamkan api dan menyelamatkan warga."
+                    },
+                    {
+                        icon: "🔄",
+                        title: "2. Kalimat Aktif dan Kalimat Pasif",
+                        points: [
+                            "Kalimat Aktif: Subjek melakukan tindakan, predikat biasanya berawalan me- atau ber-.",
+                            "Kalimat Pasif: Subjek dikenai tindakan, predikat biasanya berawalan di- atau ter-."
+                        ],
+                        example: "Aktif: Dokter memeriksa pasien. -> Pasif: Pasien diperiksa dokter."
+                    },
+                    {
+                        icon: "📢",
+                        title: "3. Memahami Informasi pada Poster",
+                        points: [
+                            "Poster berisi ajakan atau informasi penting yang dilengkapi gambar menarik.",
+                            "Bahasa poster harus singkat, padat, jelas, dan mudah dipahami pembaca.",
+                            "Contoh poster: Ajakan menjaga kebersihan lingkungan atau budaya antre."
+                        ],
+                        example: "Contoh kalimat poster: 'Buanglah Sampah pada Tempatnya, Lingkungan Sehat Hati Senang!'"
+                    },
+                    {
+                        icon: "🎤",
+                        title: "4. Wawancara Sederhana",
+                        points: [
+                            "Wawancara adalah kegiatan tanya jawab untuk memperoleh informasi dari narasumber.",
+                            "Gunakan kata tanya ADIKSIMBA (Apa, Di mana, Kapan, Siapa, Mengapa, Bagaimana).",
+                            "Ucapkan salam sebelum mulai dan terima kasih setelah wawancara selesai."
+                        ],
+                        example: "Contoh pertanyaan: 'Sejak kapan Bapak bekerja sebagai pembuat gerabah?'"
+                    }
+                ]
+            }
+        };
+
+        /* BANK SOAL LENGKAP: TIAP BAB = 20 PILIHAN GANDA + 5 URAIAN */
+        const quizBank = {
+            1: {
+                title: "Latihan Soal Bab 1: Ayo, Main!",
+                mc: [
+                    { q: "Permainan tradisional yang dimainkan menggunakan dua tongkat bambu berpijakan kaki disebut...", opts: ["A. Congklak", "B. Egrang", "C. Gobak sodor", "D. Bekel"], ans: 1, exp: "Egrang adalah permainan tradisional yang menggunakan sepasang bambu panjang dengan pijakan kaki." },
+                    { q: "Penulisan huruf kapital yang paling tepat terdapat pada kalimat...", opts: ["A. adi bermain kelereng bersama budi.", "B. Adi bermain kelereng bersama Budi.", "C. Adi Bermain Kelereng Bersama Budi.", "D. adi Bermain kelereng bersama Budi."], ans: 1, exp: "Huruf kapital digunakan di awal kalimat ('Adi') dan huruf pertama nama orang ('Budi')." },
+                    { q: "\"... kamu meletakkan tali lompatnya?\" Kata tanya yang tepat untuk melengkapi kalimat tersebut adalah...", opts: ["A. Siapa", "B. Di mana", "C. Kapan", "D. Berapa"], ans: 1, exp: "Kata tanya 'Di mana' digunakan untuk menanyakan tempat atau lokasi benda." },
+                    { q: "Tanda baca yang tepat untuk mengakhiri kalimat \"Ayo, kita bermain petak umpet bersama\" adalah tanda...", opts: ["A. Titik ( . )", "B. Tanya ( ? )", "C. Seru ( ! )", "D. Koma ( , )"], ans: 2, exp: "Kalimat ajakan ('Ayo...') diakhiri dengan tanda seru (!)." },
+                    { q: "Pada kalimat \"Siti menendang bola di lapangan\", kata yang berkedudukan sebagai Predikat adalah...", opts: ["A. Siti", "B. menendang", "C. bola", "D. di lapangan"], ans: 1, exp: "Predikat menunjukkan kegiatan atau kata kerja yang dilakukan subjek, yaitu 'menendang'." },
+                    { q: "Sikap yang harus kita tunjukkan saat mengalami kekalahan dalam permainan adalah...", opts: ["A. Marah kepada teman", "B. Menyalahkan aturan", "C. Menerima dengan lapang dada", "D. Langsung pulang tanpa pamit"], ans: 2, exp: "Bermain harus dilakukan secara sportif, yaitu menerima kekalahan dengan lapang dada." },
+                    { q: "Penulisan nama hari dan bulan yang benar sesuai kaidah ejaan adalah...", opts: ["A. hari senin bulan agustus", "B. Hari senin bulan Agustus", "C. hari Senin bulan Agustus", "D. Hari Senin Bulan agustus"], ans: 2, exp: "Huruf pertama nama hari ('Senin') dan nama bulan ('Agustus') wajib diawali huruf kapital." },
+                    { q: "Kalimat berikut yang merupakan kalimat tanya adalah...", opts: ["A. Wah, layang-layangmu terbang tinggi sekali!", "B. Lani sedang menyiram bunga di taman.", "C. Kapan kita akan berlatih bermain angklung?", "D. Tolong ambilkan bola itu!"], ans: 2, exp: "Kalimat tanya diawali kata tanya ('Kapan') dan diakhiri tanda tanya (?)." },
+                    { q: "Pada kalimat \"Edo membaca buku cerita\", kata \"buku cerita\" berfungsi sebagai...", opts: ["A. Subjek", "B. Predikat", "C. Objek", "D. Keterangan"], ans: 2, exp: "Edo (Subjek), membaca (Predikat), buku cerita (Objek yang dikenai tindakan)." },
+                    { q: "Alat bantu utama untuk mencari arti kosakata baru dalam bahasa Indonesia adalah...", opts: ["A. Buku tulis", "B. Kamus Besar Bahasa Indonesia (KBBI)", "C. Buku gambar", "D. Majalah anak"], ans: 1, exp: "KBBI adalah kamus resmi untuk mengetahui makna dan ejaan baku kata bahasa Indonesia." },
+                    { q: "Perhatikan kalimat: \"pada hari sabtu, rina pergi ke kota bandung.\" Perbaikan huruf kapital yang benar adalah...", opts: ["A. Pada hari Sabtu, Rina pergi ke kota Bandung.", "B. Pada Hari Sabtu, Rina Pergi ke Kota Bandung.", "C. Pada hari sabtu, Rina pergi ke Kota bandung.", "D. pada hari Sabtu, Rina pergi ke kota Bandung."], ans: 0, exp: "Awal kalimat ('Pada'), nama hari ('Sabtu'), nama orang ('Rina'), dan nama kota ('Bandung') memakai huruf kapital." },
+                    { q: "Permainan tradisional congklak dimainkan oleh ... orang secara bergantian.", opts: ["A. 1", "B. 2", "C. 5", "D. 10"], ans: 1, exp: "Congklak dimainkan oleh dua orang yang duduk berhadapan menggunakan papan berlubang dan biji congklak." },
+                    { q: "Kalimat perintah yang santun saat bermain bersama teman adalah...", opts: ["A. Cepat lempar bolanya ke sini!", "B. Tolong oper bolanya ke arahku, ya!", "C. Jangan lambat melempar bola!", "D. Awas kalau tidak dilempar!"], ans: 1, exp: "Menggunakan kata 'Tolong' membuat kalimat perintah terdengar sopan dan santun." },
+                    { q: "Arti kata \"tangkas\" dalam permainan olahraga adalah...", opts: ["A. Lambat dan malas", "B. Cepat, giat, dan cekatan", "C. Mudah menyerah", "D. Sering lupa"], ans: 1, exp: "Menurut KBBI, tangkas berarti cepat (tentang gerakan), cekatan, dan sigap." },
+                    { q: "Susunan kata acak \"bermain - di - anak-anak - halaman - gembira - dengan\" yang tepat adalah...", opts: ["A. Anak-anak bermain di halaman dengan gembira.", "B. Di halaman anak-anak dengan gembira bermain.", "C. Bermain gembira anak-anak di halaman dengan.", "D. Anak-anak dengan gembira di halaman bermain."], ans: 0, exp: "Pola kalimat yang runtut adalah S (Anak-anak) + P (bermain) + K.tempat (di halaman) + K.cara (dengan gembira)." },
+                    { q: "Tanda titik ( . ) TIDAK digunakan pada akhir...", opts: ["A. Kalimat berita", "B. Kalimat pernyataan", "C. Kalimat tanya", "D. Kalimat cerita"], ans: 2, exp: "Kalimat tanya selalu diakhiri dengan tanda tanya (?), bukan tanda titik (.)." },
+                    { q: "Kata \"di halaman\" pada kalimat \"Beni melompat di halaman\" merupakan keterangan...", opts: ["A. Waktu", "B. Tempat", "C. Suasana", "D. Alat"], ans: 1, exp: "'Di halaman' menunjukkan lokasi terjadinya peristiwa (keterangan tempat)." },
+                    { q: "Manfaat bermain permainan tradisional bersama teman di lingkungan rumah adalah...", opts: ["A. Membuat tubuh lemas", "B. Mempererat tali persahabatan", "C. Menimbulkan pertengkaran", "D. Menghabiskan waktu dengan sia-sia"], ans: 1, exp: "Bermain bersama melatih kebersamaan dan mempererat persahabatan antar teman." },
+                    { q: "Kalimat yang memiliki pola Subjek - Predikat - Objek adalah...", opts: ["A. Adik tidur siang.", "B. Ibu memasak sayur.", "C. Ayah pergi ke kantor.", "D. Burung terbang tinggi."], ans: 1, exp: "Ibu (Subjek) + memasak (Predikat) + sayur (Objek)." },
+                    { q: "Sebelum memulai permainan kelompok, hal pertama yang harus disepakati bersama adalah...", opts: ["A. Hadiah yang mahal", "B. Aturan permainan", "C. Siapa yang akan kalah", "D. Tempat makan"], ans: 1, exp: "Menyepakati aturan permainan di awal mencegah terjadinya perselisihan saat bermain." }
+                ],
+                essay: [
+                    { q: "Sebutkan 3 contoh permainan tradisional Indonesia yang kamu ketahui!", key: "Contoh jawaban: Egrang, congklak, gobak sodor, petak umpet, lompat tali, dan engklek." },
+                    { q: "Perbaiki penulisan huruf kapital dan tanda baca pada kalimat berikut: \"kapan dini dan farah bermain ke rumah nenek\"", key: "Jawaban benar: \"Kapan Dini dan Farah bermain ke rumah nenek?\"" },
+                    { q: "Buatlah 1 contoh kalimat tunggal yang memiliki pola Subjek - Predikat - Objek - Keterangan (S-P-O-K)!", key: "Contoh jawaban: Riko (S) menendang (P) bola (O) di lapangan (K)." },
+                    { q: "Mengapa kita harus bersikap jujur dan sportif saat bermain bersama teman?", key: "Jawaban: Agar permainan berjalan adil, menyenangkan, tidak terjadi pertengkaran, dan mempererat persahabatan." },
+                    { q: "Tuliskan 1 contoh kalimat ajakan menggunakan tanda baca seru (!) yang tepat!", key: "Contoh jawaban: Ayo, kita bermain lompat tali di halaman sekolah!" }
+                ]
+            },
+            2: {
+                title: "Latihan Soal Bab 2: Kawan Seiring",
+                mc: [
+                    { q: "Karya sastra yang tersusun atas bait-bait dan baris dengan bahasa yang indah disebut...", opts: ["A. Berita", "B. Puisi", "C. Pengumuman", "D. Kamus"], ans: 1, exp: "Puisi adalah karya sastra yang ditulis dalam bentuk bait dan larik dengan pilihan kata indah." },
+                    { q: "Saat membacakan puisi tentang kesedihan sahabat, ekspresi wajah yang tepat adalah...", opts: ["A. Tertawa terbahak-bahak", "B. Marah sambil berteriak", "C. Sedih dan penuh penghayatan", "D. Mengantuk"], ans: 2, exp: "Ekspresi wajah (mimik) harus menyesuaikan suasana dan makna isi puisi." },
+                    { q: "Bagian awal dalam sebuah cerita biasanya berisi tentang...", opts: ["A. Penyelesaian masalah", "B. Pengenalan tokoh dan latar tempat", "C. Puncak pertengkaran tokoh", "D. Daftar isi buku"], ans: 1, exp: "Bagian awal cerita memperkenalkan siapa tokohnya serta di mana dan kapan peristiwa terjadi." },
+                    { q: "Manakah pernyataan di bawah ini yang merupakan FAKTA?", opts: ["A. Kelinci memakai sepatu ajaib untuk terbang.", "B. Indonesia memiliki dua musim, yaitu musim hujan dan kemarau.", "C. Pohon mangga di halaman bisa bernyanyi merdu.", "D. Semut raksasa membangun istana awan."], ans: 1, exp: "Fakta adalah kenyataan yang benar-benar ada dan dapat dibuktikan kebenarannya." },
+                    { q: "Cerita yang tokoh-tokohnya berupa hewan yang dapat berbicara seperti manusia disebut cerita...", opts: ["A. Berita", "B. Fiksi (Fabel)", "C. Laporan pengamatan", "D. Biografi"], ans: 1, exp: "Fabel adalah cerita fiksi (rekaan) yang menggunakan hewan sebagai tokoh berwatak seperti manusia." },
+                    { q: "Pekerjaan berat di kelas akan terasa lebih ringan dan cepat selesai jika dikerjakan dengan cara...", opts: ["A. Sendiri-sendiri", "B. Bekerja sama / gotong royong", "C. Saling menunggu", "D. Menunda pekerjaan"], ans: 1, exp: "Kerja sama membuat tugas berat menjadi lebih ringan dan cepat tuntas." },
+                    { q: "Perhatikan kalimat: \"Para siswa membersihkan ruang kelas pada pagi hari.\" Keterangan waktu pada kalimat tersebut adalah...", opts: ["A. Para siswa", "B. membersihkan", "C. ruang kelas", "D. pada pagi hari"], ans: 3, exp: "'Pada pagi hari' menunjukkan waktu terjadinya kegiatan membersihkan kelas." },
+                    { q: "Arti kata \"seiring\" dalam judul bab \"Kawan Seiring\" adalah...", opts: ["A. Saling menjauhi", "B. Berjalan bersama / sejalan dalam kebersamaan", "C. Selalu bersaing", "D. Tidak saling kenal"], ans: 1, exp: "Kawan seiring bermakna sahabat yang selalu bersama-sama dalam suka maupun duka." },
+                    { q: "Saat teman satu kelompok menyampaikan pendapatnya, sikap kita sebaiknya...", opts: ["A. Memotong pembicaraannya", "B. Mendengarkan dengan baik dan menghargainya", "C. Tertawa mengejek", "D. Pergi meninggalkan kelompok"], ans: 1, exp: "Menghargai pendapat teman merupakan kunci keberhasilan dalam diskusi dan kerja sama." },
+                    { q: "Tinggi rendahnya nada suara saat membacakan puisi disebut...", opts: ["A. Lafal", "B. Intonasi", "C. Alur", "D. Tema"], ans: 1, exp: "Intonasi adalah lagu kalimat atau ketepatan tinggi rendahnya nada saat berbicara/membaca puisi." },
+                    { q: "Kalimat berikut yang mengandung keterangan cara adalah...", opts: ["A. Ayah mencuci mobil di garasi.", "B. Ibu memotong kue dengan hati-hati.", "C. Kakak pulang sekolah pukul satu siang.", "D. Adik minum susu hangat."], ans: 1, exp: "'Dengan hati-hati' menjelaskan cara ibu memotong kue (keterangan cara)." },
+                    { q: "Kejadian seru atau munculnya permasalahan dalam cerita terdapat pada bagian...", opts: ["A. Awal cerita", "B. Tengah cerita", "C. Judul cerita", "D. Sampul belakang"], ans: 1, exp: "Bagian tengah cerita memuat konflik atau inti permasalahan yang dialami tokoh." },
+                    { q: "Manakah kalimat yang merupakan contoh FIKSI?", opts: ["A. Air mendidih pada suhu 100 derajat Celcius.", "B. Ikan bernapas menggunakan insang.", "C. Seekor naga biru menjaga pintu gerbang bulan.", "D. Siswa kelas 3 belajar Bahasa Indonesia."], ans: 2, exp: "Naga biru penjaga gerbang bulan adalah hasil imajinasi/khayalan (fiksi)." },
+                    { q: "Kumpulan beberapa baris dalam puisi disebut...", opts: ["A. Paragraf", "B. Bait", "C. Bab", "D. Kamus"], ans: 1, exp: "Baris-baris puisi yang terkumpul menjadi satu kesatuan disebut bait." },
+                    { q: "Contoh kegiatan kerja sama yang baik di lingkungan sekolah adalah...", opts: ["A. Bekerja sama saat ulangan", "B. Melaksanakan piket kebersihan kelas bersama", "C. Menyembunyikan penghapus teman", "D. Mencoret-coret meja kelas"], ans: 1, exp: "Piket kelas bersama adalah contoh gotong royong yang positif di sekolah." },
+                    { q: "Pada kalimat \"Nenek menanam bunga melati di kebun\", subjek kalimatnya adalah...", opts: ["A. Nenek", "B. menanam", "C. bunga melati", "D. di kebun"], ans: 0, exp: "Nenek adalah pelaku yang melakukan kegiatan menanam (Subjek)." },
+                    { q: "Persamaan kata (sinonim) dari kata \"kawan\" adalah...", opts: ["A. Lawan", "B. Sahabat / teman", "C. Musuh", "D. Orang asing"], ans: 1, exp: "Sinonim kata kawan adalah teman, sahabat, atau rekan." },
+                    { q: "Pesan kebaikan yang ingin disampaikan penulis kepada pembaca cerita disebut...", opts: ["A. Latar", "B. Amanat / pesan moral", "C. Tokoh", "D. Judul"], ans: 1, exp: "Amanat adalah pesan moral atau pelajaran baik yang dapat dipetik dari sebuah cerita." },
+                    { q: "Kejelasan pengucapan huruf vokal dan konsonan saat membaca puisi disebut...", opts: ["A. Lafal", "B. Ekspresi", "C. Kostum", "D. Panggung"], ans: 0, exp: "Lafal adalah cara seseorang mengucapkan bunyi bahasa secara jelas dan tepat." },
+                    { q: "Jika melihat teman terjatuh saat berlari di halaman sekolah, tindakan yang paling tepat adalah...", opts: ["A. Menertawakannya", "B. Segera menolong dan membawanya ke UKS jika terluka", "C. Pura-pura tidak melihat", "D. Memfotonya"], ans: 1, exp: "Menolong teman yang kesusahan adalah wujud nyata sikap kawan seiring yang peduli." }
+                ],
+                essay: [
+                    { q: "Jelaskan perbedaan antara kalimat FAKTA dan kalimat FIKSI beserta masing-masing 1 contohnya!", key: "Fakta adalah kenyataan yang benar terjadi (Contoh: Jakarta adalah ibu kota Indonesia). Fiksi adalah cerita khayalan/rekaan (Contoh: Kancil berbicara dengan buaya)." },
+                    { q: "Sebutkan 3 bagian utama alur dalam sebuah cerita secara berurutan!", key: "Jawaban: 1. Bagian Awal (pengenalan tokoh/latar), 2. Bagian Tengah (munculnya masalah), 3. Bagian Akhir (penyelesaian masalah)." },
+                    { q: "Uraikan jabatan kata (S, P, O, K) pada kalimat: \"Lani menyiram tanaman mawar pada sore hari.\"", key: "Lani (Subjek), menyiram (Predikat), tanaman mawar (Objek), pada sore hari (Keterangan waktu)." },
+                    { q: "Apa saja 3 hal yang harus diperhatikan agar pembacaan puisi terdengar indah dan menarik?", key: "Jawaban: Lafal yang jelas, intonasi (nada) yang tepat, dan ekspresi wajah/gerak tubuh yang sesuai isi puisi." },
+                    { q: "Tuliskan 2 manfaat melakukan kerja sama bersama teman di sekolah!", key: "Contoh jawaban: Pekerjaan cepat selesai, tugas berat terasa ringan, dan mempererat kerukunan antar teman." }
+                ]
+            },
+            3: {
+                title: "Latihan Soal Bab 3: Pengobar Semangat",
+                mc: [
+                    { q: "Gagasan utama yang menjadi inti pembahasan dalam suatu paragraf disebut...", opts: ["A. Kalimat penjelas", "B. Ide pokok", "C. Tanda baca", "D. Judul gambar"], ans: 1, exp: "Ide pokok adalah gagasan utama yang mendasari terbentuknya sebuah paragraf." },
+                    { q: "Kalimat yang berfungsi menjelaskan atau merinci ide pokok disebut...", opts: ["A. Ide pendukung / kalimat penjelas", "B. Kalimat perintah", "C. Kata tanya", "D. Daftar pustaka"], ans: 0, exp: "Ide pendukung memberikan informasi tambahan untuk memperjelas ide pokok." },
+                    { q: "Gaya bahasa yang melebih-lebihkan suatu keadaan agar terkesan hebat disebut majas...", opts: ["A. Personifikasi", "B. Hiperbola", "C. Metafora", "D. Ironi"], ans: 1, exp: "Majas hiperbola menggunakan ungkapan yang dilebih-lebihkan untuk menekankan makna." },
+                    { q: "Contoh kalimat yang menggunakan majas hiperbola adalah...", opts: ["A. Adik minum air putih setelah berlari.", "B. Semangat belajarnya membara membakar langit!", "C. Ibu membeli sayur bayam di pasar.", "D. Hari ini cuaca cerah berawan."], ans: 1, exp: "'Membakar langit' adalah ungkapan hiperbola (berlebihan) untuk menggambarkan semangat yang sangat tinggi." },
+                    { q: "Penulisan tanda petik pada kalimat langsung yang benar adalah...", opts: ["A. Ibu berkata, \"belajarlah dengan tekun!\"", "B. Ibu berkata, \"Belajarlah dengan tekun!\"", "C. Ibu berkata \"Belajarlah dengan tekun\"!", "D. \"Ibu berkata\", Belajarlah dengan tekun!"], ans: 1, exp: "Setelah tanda koma pengiring, kalimat langsung diapit tanda petik dua dan diawali huruf kapital." },
+                    { q: "Tanda petik dua (\"...\") digunakan dalam teks bacaan untuk menandai...", opts: ["A. Kalimat percakapan langsung", "B. Akhir paragraf", "C. Nama kota", "D. Singkatan gelar"], ans: 0, exp: "Tanda petik dua mengapit petikan langsung yang berasal dari pembicaraan tokoh." },
+                    { q: "Sikap yang mencerminkan pribadi \"pengobar semangat\" adalah...", opts: ["A. Mudah mengeluh saat tugas sulit", "B. Terus berlatih dan memotivasi teman agar tidak menyerah", "C. Mengejek teman yang gagal", "D. Berhenti mencoba setelah satu kali gagal"], ans: 1, exp: "Pengobar semangat selalu pantang menyerah dan menyebarkan energi positif kepada orang lain." },
+                    { q: "Bacalah paragraf berikut: \"Bersepeda adalah olahraga yang menyehatkan jantung. Selain itu, bersepeda juga memperkuat otot kaki dan mengurangi polusi udara.\" Ide pokok paragraf tersebut adalah...", opts: ["A. Bersepeda mengurangi polusi", "B. Bersepeda adalah olahraga yang menyehatkan jantung", "C. Otot kaki menjadi kuat", "D. Cara membeli sepeda baru"], ans: 1, exp: "Kalimat pertama merupakan kalimat utama yang memuat ide pokok paragraf." },
+                    { q: "Ungkapan \"air matanya mengalir menganak sungai\" bermakna...", opts: ["A. Air sungai masuk ke rumah", "B. Menangis dengan sangat deras / sedih sekali", "C. Sedang berenang di sungai", "D. Mencuci muka dengan air sungai"], ans: 1, exp: "Mengalir menganak sungai adalah majas hiperbola yang berarti menangis sangat deras." },
+                    { q: "Kata penyemangat yang tepat diucapkan kepada teman yang akan mengikuti lomba pidato adalah...", opts: ["A. Kamu pasti lupa teksnya nanti.", "B. Semangat ya, aku yakin kamu bisa tampil hebat!", "C. Lomba itu terlalu sulit untukmu.", "D. Sebaiknya kamu mundur saja."], ans: 1, exp: "Memberikan dukungan positif meningkatkan rasa percaya diri teman." },
+                    { q: "Dalam satu paragraf yang baik, terdapat ... ide pokok.", opts: ["A. Satu", "B. Lima", "C. Sepuluh", "D. Tidak ada"], ans: 0, exp: "Setiap paragraf hanya memiliki satu ide pokok agar pembahasan fokus dan terarah." },
+                    { q: "Arti ungkapan \"pantang menyerah\" adalah...", opts: ["A. Cepat putus asa", "B. Tidak mudah putus asa sebelum berhasil", "C. Suka menunda tugas", "D. Tidak mau berusaha"], ans: 1, exp: "Pantang menyerah berarti terus berjuang dan berusaha meskipun menghadapi rintangan." },
+                    { q: "Perhatikan kalimat: \"Suara sorak penonton menggelegar membelah angkasa.\" Kalimat tersebut menggunakan majas...", opts: ["A. Hiperbola", "B. Tanya", "C. Berita", "D. Larangan"], ans: 0, exp: "'Menggelegar membelah angkasa' melebih-lebihkan kerasnya suara penonton (hiperbola)." },
+                    { q: "Letak kalimat utama dalam sebuah paragraf biasanya berada di...", opts: ["A. Tengah kata", "B. Awal atau akhir paragraf", "C. Luar buku", "D. Nomor halaman"], ans: 1, exp: "Kalimat utama umumnya terletak di awal paragraf (deduktif) atau di akhir paragraf (induktif)." },
+                    { q: "Perbaikan tanda petik untuk kalimat: Ayah bertanya, Sudahkah kamu mengerjakan PR? adalah...", opts: ["A. Ayah bertanya, \"Sudahkah kamu mengerjakan PR?\"", "B. \"Ayah bertanya\", Sudahkah kamu mengerjakan PR?", "C. Ayah bertanya, Sudahkah kamu \"mengerjakan PR?\"", "D. Ayah \"bertanya, Sudahkah kamu mengerjakan PR?\""], ans: 0, exp: "Bagian yang diucapkan langsung oleh Ayah diapit tanda petik dua secara utuh." },
+                    { q: "Saat mengalami kesulitan memahami pelajaran matematika, sikap terbaik adalah...", opts: ["A. Menutup buku dan tidur", "B. Bertanya kepada guru atau orang tua dan terus berlatih", "C. Menyobek kertas soal", "D. Menyontek pekerjaan teman"], ans: 1, exp: "Bertanya dan rajin berlatih merupakan kunci keberhasilan dalam belajar." },
+                    { q: "Lawannya kata (antonim) dari kata \"semangat\" adalah...", opts: ["A. Giat", "B. Lesu / putus asa", "C. Rajin", "D. Tekun"], ans: 1, exp: "Antonim semangat adalah lesu, lemas, atau putus asa." },
+                    { q: "Kalimat \"Cita-citanya setinggi langit\" mengandung arti...", opts: ["A. Ia ingin terbang ke awan", "B. Ia memiliki impian atau cita-cita yang sangat tinggi dan mulia", "C. Rumahnya sangat tinggi", "D. Ia suka melihat bintang"], ans: 1, exp: "'Setinggi langit' adalah ungkapan hiperbola untuk cita-cita yang besar dan mulia." },
+                    { q: "Fungsi ide pendukung dalam paragraf adalah...", opts: ["A. Menghapus ide pokok", "B. Menjelaskan dan memperkuat ide pokok", "C. Mengganti judul bacaan", "D. Membuat kalimat menjadi bingung"], ans: 1, exp: "Ide pendukung menjabarkan fakta, alasan, atau contoh yang mendukung ide pokok." },
+                    { q: "Tokoh yang gagal berkali-kali dalam percobaan tetapi tetap tekun hingga menemukan lampu pijar adalah...", opts: ["A. Thomas Alva Edison", "B. Si Kancil", "C. Malin Kundang", "D. Timun Mas"], ans: 0, exp: "Thomas Alva Edison adalah tokoh ilmuwan nyata yang terkenal dengan kegigihan dan semangat pantang menyerah." }
+                ],
+                essay: [
+                    { q: "Jelaskan perbedaan antara ide pokok dan ide pendukung dalam sebuah paragraf!", key: "Ide pokok adalah gagasan utama/inti dari suatu paragraf, sedangkan ide pendukung adalah kalimat-kalimat penjelas yang merinci ide pokok." },
+                    { q: "Apa yang dimaksud dengan majas hiperbola? Berikan 1 contoh kalimatnya!", key: "Majas hiperbola adalah gaya bahasa yang melebih-lebihkan sesuatu. Contoh: Semangatnya membara membakar angkasa." },
+                    { q: "Berikan tanda petik (\"...\") dan huruf kapital yang benar pada kalimat berikut: bu guru berpesan, jangan lupa membaca buku setiap hari!", key: "Jawaban benar: Bu Guru berpesan, \"Jangan lupa membaca buku setiap hari!\"" },
+                    { q: "Tuliskan 2 kalimat penyemangat yang bisa kamu ucapkan kepada temanmu yang sedang sedih karena nilai ulangannya kurang baik!", key: "Contoh jawaban: \"Jangan bersedih, ayo kita belajar bersama agar ulangan berikutnya nilaimu lebih bagus! Kamu pasti bisa!\"" },
+                    { q: "Bacalah paragraf berikut: \"Membaca buku setiap hari memberikan banyak manfaat. Membaca dapat menambah kosakata baru, melatih daya ingat, dan memperluas wawasan kita.\" Tuliskan ide pokok paragraf tersebut!", key: "Ide pokok: Membaca buku setiap hari memberikan banyak manfaat." }
+                ]
+            },
+            4: {
+                title: "Latihan Soal Bab 4: Senyum di Sekitarku",
+                mc: [
+                    { q: "Profesi yang bertugas merawat dan mengobati pasien yang sakit di rumah sakit adalah...", opts: ["A. Masinis", "B. Dokter dan Perawat", "C. Arsitek", "D. Pustakawan"], ans: 1, exp: "Dokter dan perawat bekerja di fasilitas kesehatan untuk memeriksa dan merawat pasien." },
+                    { q: "Orang yang bertugas mengemudikan kereta api disebut...", opts: ["A. Pilot", "B. Nakhoda", "C. Masinis", "D. Kusir"], ans: 2, exp: "Masinis adalah pengemudi kereta api, pilot mengemudikan pesawat, dan nakhoda memimpin kapal laut." },
+                    { q: "Manakah di bawah ini yang merupakan KALIMAT AKTIF?", opts: ["A. Buku cerita dibaca oleh Rani.", "B. Pak Tani menanam padi di sawah.", "C. Ikan digoreng oleh Ibu di dapur.", "D. Bola ditendang oleh Beni."], ans: 1, exp: "Kalimat aktif memiliki subjek yang melakukan pekerjaan ('Pak Tani menanam padi')." },
+                    { q: "Bentuk KALIMAT PASIF dari \"Ibu menyiram bunga mawar\" adalah...", opts: ["A. Bunga mawar disiram oleh Ibu.", "B. Ibu disiram bunga mawar.", "C. Bunga mawar menyiram Ibu.", "D. Menyiram bunga mawar Ibu."], ans: 0, exp: "Objek ('bunga mawar') berpindah menjadi subjek, dan predikat berubah menjadi berawalan di- ('disiram')." },
+                    { q: "Ciri utama predikat pada kalimat pasif biasanya menggunakan imbuhan awalan...", opts: ["A. me- atau ber-", "B. di- atau ter-", "C. -kan", "D. -lah"], ans: 1, exp: "Predikat kalimat pasif umumnya berawalan di- atau ter- (contoh: ditulis, terbawa)." },
+                    { q: "Media publikasi yang memadukan gambar menarik dan kalimat ajakan singkat di tempat umum disebut...", opts: ["A. Kamus", "B. Poster", "C. Buku harian", "D. Rapor"], ans: 1, exp: "Poster adalah plakat berisi gambar dan tulisan singkat untuk mengajak atau memberi informasi masyarakat." },
+                    { q: "Bahasa yang digunakan dalam pembuatan poster sebaiknya bersifat...", opts: ["A. Panjang bertele-tele", "B. Singkat, padat, jelas, dan menarik", "C. Sulit dimengerti", "D. Menggunakan tulisan sangat kecil"], ans: 1, exp: "Poster dibaca sekilas oleh orang yang lewat sehingga bahasanya harus singkat, jelas, dan menarik." },
+                    { q: "Kegiatan tanya jawab antara pewawancara dan narasumber untuk mendapatkan informasi disebut...", opts: ["A. Pidato", "B. Wawancara", "C. Deklamasi", "D. Dongeng"], ans: 1, exp: "Wawancara adalah proses tanya jawab langsung untuk menggali informasi dari narasumber." },
+                    { q: "Orang yang memberikan informasi atau menjawab pertanyaan dalam wawancara disebut...", opts: ["A. Pewawancara", "B. Narasumber", "C. Penonton", "D. Penulis"], ans: 1, exp: "Narasumber adalah orang yang ahli atau mengetahui informasi yang ditanyakan pewawancara." },
+                    { q: "Kata tanya yang digunakan untuk menanyakan alasan atau sebab terjadinya sesuatu adalah...", opts: ["A. Siapa", "B. Mengapa", "C. Kapan", "D. Di mana"], ans: 1, exp: "Kata tanya 'Mengapa' digunakan untuk menanyakan alasan atau penyebab suatu peristiwa." },
+                    { q: "Profesi yang bertugas merancang bangunan gedung, rumah, dan jembatan adalah...", opts: ["A. Arsitek", "B. Koki", "C. Apoteker", "D. Penjahit"], ans: 0, exp: "Arsitek adalah ahli perancang bangunan." },
+                    { q: "Kalimat \"Surat itu ditulis oleh Kakak\" termasuk jenis kalimat...", opts: ["A. Aktif", "B. Pasif", "C. Tanya", "D. Seru"], ans: 1, exp: "Subjek ('Surat itu') dikenai tindakan 'ditulis', sehingga merupakan kalimat pasif." },
+                    { q: "Perhatikan kalimat poster: \"Ayo hemat energi, matikan lampu jika tidak digunakan!\" Tujuan poster tersebut adalah...", opts: ["A. Mengajak masyarakat membeli lampu baru", "B. Mengajak masyarakat menghemat penggunaan listrik", "C. Melarang orang menyalakan lampu malam hari", "D. Menjual alat listrik"], ans: 1, exp: "Poster tersebut bertujuan mengedukasi dan mengajak masyarakat untuk menghemat energi listrik." },
+                    { q: "Sikap yang santun saat akan memulai wawancara dengan seorang narasumber adalah...", opts: ["A. Langsung bertanya tanpa menyapa", "B. Mengucapkan salam, memperkenalkan diri, dan meminta izin", "C. Memaksa narasumber menjawab cepat", "D. Berbicara dengan nada tinggi"], ans: 1, exp: "Etika wawancara dimulai dengan salam, perkenalan diri, dan menyampaikan maksud wawancara dengan sopan." },
+                    { q: "Tempat bekerja seorang pustakawan adalah di...", opts: ["A. Stasiun kereta", "B. Perpustakaan", "C. Pelabuhan", "D. Bengkel"], ans: 1, exp: "Pustakawan bertugas mengelola buku dan melayani pembaca di perpustakaan." },
+                    { q: "Bentuk KALIMAT AKTIF dari \"Papan tulis dibersihkan oleh petugas piket\" adalah...", opts: ["A. Petugas piket membersihkan papan tulis.", "B. Papan tulis membersihkan petugas piket.", "C. Petugas piket dibersihkan papan tulis.", "D. Membersihkan papan tulis petugas piket."], ans: 0, exp: "Pelaku ('Petugas piket') menjadi subjek di awal kalimat dengan kata kerja aktif 'membersihkan'." },
+                    { q: "Kata tanya \"Bagaimana\" dalam wawancara berfungsi untuk menanyakan...", opts: ["A. Nama orang", "B. Cara atau proses melakukan sesuatu", "C. Jumlah benda", "D. Waktu kejadian"], ans: 1, exp: "'Bagaimana' digunakan untuk menanyakan keadaan, cara, atau proses berlangsungnya suatu kegiatan." },
+                    { q: "Semua pekerjaan yang halal di sekitar kita harus kita...", opts: ["A. Banding-bandingkan", "B. Hormati dan hargai jasanya", "C. Remehkan", "D. Abaikan"], ans: 1, exp: "Setiap profesi saling melengkapi dan berjasa bagi kehidupan masyarakat sehingga wajib dihargai." },
+                    { q: "Profesi yang bertugas menjaga keamanan dan ketertiban lalu lintas di jalan raya adalah...", opts: ["A. Polisi Lalu Lintas", "B. Nelayan", "C. Peternak", "D. Pramugari"], ans: 0, exp: "Polisi lalu lintas mengatur kelancaran serta keselamatan pengguna jalan raya." },
+                    { q: "Hal terakhir yang wajib diucapkan pewawancara setelah selesai mengajukan pertanyaan adalah...", opts: ["A. Selamat pagi", "B. Terima kasih atas waktu dan informasinya", "C. Siapa nama Anda?", "D. Sampai jumpa kemarin"], ans: 1, exp: "Mengucapkan terima kasih adalah bentuk penghargaan atas kesediaan narasumber berbagi informasi." }
+                ],
+                essay: [
+                    { q: "Ubahlah kalimat aktif berikut menjadi kalimat pasif: \"Nelayan menangkap ikan di laut.\"", key: "Jawaban benar: \"Ikan ditangkap oleh nelayan di laut.\"" },
+                    { q: "Ubahlah kalimat pasif berikut menjadi kalimat aktif: \"Ruang kelas disapu oleh siswa piket.\"", key: "Jawaban benar: \"Siswa piket menyapu ruang kelas.\"" },
+                    { q: "Sebutkan 3 jenis profesi yang ada di sekitarmu beserta tugas utamanya!", key: "Contoh jawaban: 1. Guru (mendidik dan mengajar siswa), 2. Dokter (mengobati orang sakit), 3. Petani (menanam padi dan sayuran)." },
+                    { q: "Buatlah 1 kalimat ajakan yang cocok untuk dipasang pada poster menjaga kebersihan sekolah!", key: "Contoh jawaban: \"Jaga Kebersihan Sekolah Kita, Buanglah Sampah pada Tempatnya!\"" },
+                    { q: "Tuliskan 2 contoh pertanyaan wawancara yang sopan untuk ditanyakan kepada seorang penjual kue!", key: "Contoh jawaban: 1. \"Sejak kapan Ibu mulai berjualan kue ini?\" 2. \"Bagaimana cara membuat kue tradisional yang lezat ini?\"" }
+                ]
+            }
+        };
+
+        /* STATE MANAGEMENT & AUTO-SAVE */
+        let state = {
+            name: "Sahabat Ilman",
+            avatarIndex: 0,
+            stars: 0,
+            activeBab: 1,
+            mcScores: { 1: 0, 2: 0, 3: 0, 4: 0 },
+            answeredMC: { 1: {}, 2: {}, 3: {}, 4: {} }
+        };
+
+        const avatars = ["🧒", "👧", "👦", "🧕", "👳‍♂️", "🦸‍♂️", "🦸‍♀️", "🎓"];
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem("ILMAN_NAFIAN_SD3_STATE");
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    state = { ...state, ...parsed };
+                }
+            } catch (e) {
+                console.warn("Penyimpanan lokal tidak tersedia:", e);
+            }
+            updateDashboardUI();
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem("ILMAN_NAFIAN_SD3_STATE", JSON.stringify(state));
+            } catch (e) {
+                console.warn("Gagal menyimpan progres:", e);
+            }
+            updateDashboardUI();
+        }
+
+        function updateDashboardUI() {
+            document.getElementById("student-name").value = state.name;
+            document.getElementById("avatar-btn").innerText = avatars[state.avatarIndex % avatars.length];
+            document.getElementById("star-count").innerText = state.stars;
+        }
+
+        function saveStudentName(val) {
+            state.name = val.trim() || "Sahabat Ilman";
+            saveState();
+        }
+
+        function cycleAvatar() {
+            state.avatarIndex = (state.avatarIndex + 1) % avatars.length;
+            saveState();
+        }
+
+        /* NAVIGASI HALAMAN */
+        function goPage(pageName) {
+            document.querySelectorAll(".page-section").forEach(sec => sec.classList.remove("active"));
+            document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
+
+            document.getElementById("page-" + pageName).classList.add("active");
+            document.getElementById("nav-" + pageName).classList.add("active");
+
+            if (pageName === "rangkuman") {
+                openSummary(state.activeBab);
+            } else if (pageName === "latihan") {
+                openQuiz(state.activeBab);
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        /* HALAMAN RANGKUMAN INTERAKTIF */
+        function openSummary(babNum) {
+            state.activeBab = babNum;
+            document.querySelectorAll(".page-section").forEach(sec => sec.classList.remove("active"));
+            document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
+            document.getElementById("page-rangkuman").classList.add("active");
+            document.getElementById("nav-rangkuman").classList.add("active");
+
+            for (let i = 1; i <= 4; i++) {
+                const tab = document.getElementById("sum-tab-" + i);
+                if (i === babNum) tab.classList.add("active");
+                else tab.classList.remove("active");
+            }
+
+            const data = summaryData[babNum];
+            let html = `
+                <div style="border-bottom: 3px dashed #cbd5e1; padding-bottom: 1rem; margin-bottom: 1rem;">
+                    <h2 style="color: ${data.color}; font-size: 1.7rem;">${data.title}</h2>
+                    <p style="color: #475569; font-weight: 700; margin-top: 4px;">${data.subtitle}</p>
+                </div>
+                <div class="topic-grid">
+            `;
+
+            data.topics.forEach(t => {
+                html += `
+                    <div class="topic-card" style="border-left-color: ${data.color};">
+                        <h4 style="color: ${data.color};"><span>${t.icon}</span> ${t.title}</h4>
+                        <ul>
+                            ${t.points.map(pt => `<li>${pt}</li>`).join("")}
+                        </ul>
+                        <div class="example-bubble">💡 ${t.example}</div>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+            document.getElementById("summary-content").innerHTML = html;
+
+            const btnToQuiz = document.getElementById("btn-to-quiz-from-sum");
+            btnToQuiz.onclick = () => openQuiz(babNum);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        /* HALAMAN LATIHAN SOAL TERPISAH (20 PG + 5 URAIAN) */
+        function openQuiz(babNum) {
+            state.activeBab = babNum;
+            document.querySelectorAll(".page-section").forEach(sec => sec.classList.remove("active"));
+            document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
+            document.getElementById("page-latihan").classList.add("active");
+            document.getElementById("nav-latihan").classList.add("active");
+
+            for (let i = 1; i <= 4; i++) {
+                const tab = document.getElementById("qz-tab-" + i);
+                if (i === babNum) tab.classList.add("active");
+                else tab.classList.remove("active");
+            }
+
+            const qData = quizBank[babNum];
+            document.getElementById("quiz-bab-title").innerText = qData.title;
+
+            // Render 20 Pilihan Ganda
+            const mcContainer = document.getElementById("mc-questions-list");
+            mcContainer.innerHTML = "";
+            const savedAnswers = state.answeredMC[babNum] || {};
+
+            qData.mc.forEach((item, idx) => {
+                const card = document.createElement("div");
+                card.className = "question-card";
+
+                const hasAnswered = savedAnswers[idx] !== undefined;
+                const chosenIdx = savedAnswers[idx];
+
+                let optionsHtml = `<div class="mc-options">`;
+                item.opts.forEach((opt, oIdx) => {
+                    let extraClass = "";
+                    let disabledAttr = hasAnswered ? "disabled" : "";
+                    if (hasAnswered) {
+                        if (oIdx === item.ans) extraClass = "correct";
+                        else if (oIdx === chosenIdx) extraClass = "wrong";
+                    }
+                    optionsHtml += `<button class="mc-btn ${extraClass}" ${disabledAttr} onclick="answerMC(${babNum}, ${idx}, ${oIdx})">${opt}</button>`;
+                });
+                optionsHtml += `</div>`;
+
+                let fbDisplay = hasAnswered ? "block" : "none";
+                let fbBg = (chosenIdx === item.ans) ? "#dcfce7" : "#fee2e2";
+                let fbColor = (chosenIdx === item.ans) ? "#166534" : "#991b1b";
+                let fbText = hasAnswered
+                    ? ((chosenIdx === item.ans ? "✅ Hebat, Jawabanmu Benar! " : "❌ Belum Tepat! ") + item.exp)
+                    : "";
+
+                card.innerHTML = `
+                    <span class="q-number">Soal Pilihan Ganda #${idx + 1}</span>
+                    <div class="q-text">${item.q}</div>
+                    ${optionsHtml}
+                    <div class="feedback-banner" id="fb-${babNum}-${idx}" style="display:${fbDisplay}; background:${fbBg}; color:${fbColor};">${fbText}</div>
+                `;
+                mcContainer.appendChild(card);
+            });
+
+            updateMCScoreDisplay(babNum);
+
+            // Render 5 Soal Uraian
+            const essayContainer = document.getElementById("essay-questions-list");
+            essayContainer.innerHTML = "";
+            qData.essay.forEach((item, idx) => {
+                const card = document.createElement("div");
+                card.className = "question-card";
+                card.innerHTML = `
+                    <span class="q-number" style="background:#fef3c7; color:#b45309;">Soal Uraian #${idx + 1}</span>
+                    <div class="q-text">${item.q}</div>
+                    <textarea class="essay-area" placeholder="Tulis jawabanmu di sini dengan rapi..."></textarea>
+                    <button class="btn-kid" style="background:#10b981;" onclick="toggleEssayKey('ekey-${babNum}-${idx}')">🔑 Cek Kunci & Pembahasan</button>
+                    <div class="essay-key" id="ekey-${babNum}-${idx}">💡 ${item.key}</div>
+                `;
+                essayContainer.appendChild(card);
+            });
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function answerMC(babNum, qIdx, chosenIdx) {
+            if (!state.answeredMC[babNum]) state.answeredMC[babNum] = {};
+            if (state.answeredMC[babNum][qIdx] !== undefined) return;
+
+            state.answeredMC[babNum][qIdx] = chosenIdx;
+            const correctIdx = quizBank[babNum].mc[qIdx].ans;
+
+            if (chosenIdx === correctIdx) {
+                state.stars += 1;
+            }
+            saveState();
+            openQuiz(babNum);
+        }
+
+        function updateMCScoreDisplay(babNum) {
+            const savedAnswers = state.answeredMC[babNum] || {};
+            let correctCount = 0;
+            Object.keys(savedAnswers).forEach(k => {
+                const qIndex = parseInt(k, 10);
+                if (savedAnswers[qIndex] === quizBank[babNum].mc[qIndex].ans) {
+                    correctCount++;
+                }
+            });
+            document.getElementById("current-mc-score").innerText = correctCount * 5;
+        }
+
+        function resetCurrentQuiz() {
+            const babNum = state.activeBab;
+            state.answeredMC[babNum] = {};
+            saveState();
+            openQuiz(babNum);
+        }
+
+        function toggleEssayKey(elId) {
+            const el = document.getElementById(elId);
+            if (!el) return;
+            el.style.display = (el.style.display === "block") ? "none" : "block";
+        }
+
+        window.addEventListener("DOMContentLoaded", loadState);
+    </script>
+</body>
+</html>
